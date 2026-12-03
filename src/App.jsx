@@ -27,7 +27,7 @@ const experience = [
 
 const projects = [
   {
-    number: '01', title: 'Helix', label: 'TRANSFORMER INFERENCE', href: 'https://github.com/bobbyscheema/helix',
+    number: '01', title: 'Helix', label: 'TRANSFORMER INFERENCE', date: 'NOV 2026', href: 'https://github.com/bobbyscheema/helix',
     description: 'Built a transformer inference engine directly on PyTorch that runs Qwen2.5-0.5B-Instruct on Apple Silicon. It implements its own transformer forward pass, contiguous KV cache, and greedy decoding loop, with a multi-turn chat CLI and inference metrics.',
     impact: 'KV-cached decoding with token throughput and memory metrics', stack: ['Python', 'PyTorch', 'C++', 'Apple Silicon / MPS'],
   },
@@ -44,13 +44,13 @@ const projects = [
 ]
 
 const courses = [
+  { code: 'MATH 53', title: 'Multivariable Calculus' },
+  { code: 'MATH 54', title: 'Linear Algebra & Differential Equations' },
+  { code: 'CS 61A', title: 'Structure and Interpretation of Computer Programs' },
+  { code: 'CS 61B', title: 'Data Structures & Algorithms' },
+  { code: 'CS 61C', title: 'Computer Architecture' },
   { code: 'CS 162', title: 'Operating Systems' },
-  { title: 'Multivariable Calculus' },
-  { title: 'Data Structures & Algorithms' },
-  { title: 'Structure and Interpretation of Computer Programs' },
-  { title: 'Computer Architecture' },
-  { title: 'Linear Algebra & Differential Equations' },
-  { title: 'Applied Linear Algebra' },
+  { code: 'EE 66', title: 'Applied Linear Algebra' },
 ]
 
 const domains = [
