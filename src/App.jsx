@@ -6,36 +6,51 @@ import {
 
 const experience = [
   {
-    period: 'SUMMER 2026', role: 'Software Engineering Intern', company: 'NASA Ames Research Center',
+    period: 'JUN – AUG 2026', role: 'Software Engineering Intern', company: 'NASA Ames Research Center',
     team: 'Multi-Mission Operations Center', place: 'Mountain View, CA', accent: 'ORBITAL INFRA',
-    summary: 'Built a monitoring dashboard for mission infrastructure that brought health and performance data from more than 50 hosts into one place.',
-    points: ['Centralized monitoring across mission-critical infrastructure', 'Aggregation and alert pipelines for faster anomaly detection', 'Interactive views for uptime, latency, availability, and alert history'],
+    summary: 'Built a Python and Flask monitoring dashboard for mission infrastructure, bringing real-time health and performance data from more than 50 hosts into one place.',
+    points: ['Integrated 300+ service health checks through Nagios XI REST APIs', 'Built data aggregation and alert-processing pipelines', 'Unified visibility into system availability and operational status'],
   },
   {
-    period: 'FALL 2025', role: 'Software Engineering Intern', company: 'Second Foundation AI',
-    team: 'Agentic Systems', place: 'San Francisco, CA', accent: 'INTELLIGENCE',
-    summary: 'Worked on the software behind an agentic AI dashboard. I built parts of the multi-agent workflow, backend APIs, and interactive views used to run and inspect business analysis.',
-    points: ['Built task-planning and prompt pipelines with Python and FastAPI', 'Reduced end-to-end query latency by 35%', 'Added evaluations for latency, error rates, and output consistency'],
-  },
-  {
-    period: 'SPRING 2026', role: 'Web Developer', company: 'Moffitt Status',
+    period: 'FEB – MAY 2026', role: 'Web Developer', company: 'Moffitt Status',
     team: 'ASUC · UC Berkeley', place: 'Berkeley, CA', accent: 'SPATIAL SYSTEMS',
     summary: 'Developed a full-stack site used by more than 1,000 Berkeley students to check library seat availability, including a pipeline that converted 2D floor plans into 3D spaces.',
-    points: ['Near real-time availability data', '2D-to-3D spatial transformation pipeline', '30% faster model generation workflow'],
+    points: ['React application with near real-time availability data', 'OpenCV pipelines to convert 2D floor plans into 3D spatial models', '30% faster model generation workflow'],
+  },
+  {
+    period: 'SEP – DEC 2025', role: 'Software Engineering Intern', company: 'Second Foundation AI',
+    team: 'Agentic Systems', place: 'San Francisco, CA', accent: 'INTELLIGENCE',
+    summary: 'Built an agentic AI dashboard with a Java and Spring Boot backend, orchestrating GPT-4 agents for multi-step reasoning and more than 100 business intelligence insights per session.',
+    points: ['Reduced end-to-end query latency by 35% with multi-agent scheduling and prompt pipelines', 'Built PostgreSQL-backed agent evaluations with an 85% task success rate', 'Tracked latency, error rates, and decision consistency across executions'],
   },
 ]
 
 const projects = [
   {
-    number: '01', title: 'Nexus', label: 'KNOWLEDGE GRAPH', date: 'JAN 2026', href: 'https://github.com/andrewyzhou/nexus',
+    number: '01', title: 'Helix', label: 'TRANSFORMER INFERENCE', href: 'https://github.com/bobbyscheema/helix',
+    description: 'Built a transformer inference engine directly on PyTorch that runs Qwen2.5-0.5B-Instruct on Apple Silicon. It implements its own transformer forward pass, contiguous KV cache, and greedy decoding loop, with a multi-turn chat CLI and inference metrics.',
+    impact: 'KV-cached decoding with token throughput and memory metrics', stack: ['Python', 'PyTorch', 'C++', 'Apple Silicon / MPS'],
+  },
+  {
+    number: '02', title: 'Nexus', label: 'KNOWLEDGE GRAPH', date: 'DEC 2025', href: 'https://github.com/andrewyzhou/nexus',
     description: 'Our team cleaned and merged more than 7,800 company records into a PostgreSQL knowledge graph. I worked on the REST API, D3.js interface, and pipelines that filled in missing company relationships.',
     impact: 'Cut manual data entry by 60%', stack: ['Python', 'PostgreSQL', 'D3.js', 'LLMs'],
   },
   {
-    number: '02', title: 'Smart Sort', label: 'NEURAL ALGORITHMS', date: 'JUN 2025',
+    number: '03', title: 'Smart Sort', label: 'NEURAL ALGORITHMS', date: 'JUN 2025',
     description: 'Trained a PyTorch model to learn sorting behavior from synthetic arrays. I tested it against traditional sorting algorithms and built a small canvas demo to compare runtime and stability.',
     impact: 'Tested across multiple data distributions', stack: ['PyTorch', 'JavaScript', 'Canvas', 'ML'],
   },
+]
+
+const courses = [
+  { code: 'CS 162', title: 'Operating Systems' },
+  { title: 'Multivariable Calculus' },
+  { title: 'Data Structures & Algorithms' },
+  { title: 'Structure and Interpretation of Computer Programs' },
+  { title: 'Computer Architecture' },
+  { title: 'Linear Algebra & Differential Equations' },
+  { title: 'Applied Linear Algebra' },
 ]
 
 const domains = [
@@ -67,6 +82,7 @@ function App() {
             <a href="#work" onClick={closeMenu}>Work</a>
             <a href="#experience" onClick={closeMenu}>Experience</a>
             <a href="#about" onClick={closeMenu}>About</a>
+            <a href="#courses" onClick={closeMenu}>Courses</a>
             <a className="nav-resume" href="/Bobby_Cheema_Resume.pdf" target="_blank" onClick={closeMenu}>Résumé <ArrowUpRight size={14} /></a>
           </div>
           <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <X /> : <Menu />}</button>
@@ -92,7 +108,7 @@ function App() {
             <div className="manifesto-grid">
               <h2 data-reveal>I like working close<br />to the <em>system.</em></h2>
               <div className="manifesto-copy" data-reveal>
-                <p>I’m a Berkeley EECS student interested in software where performance, reliability, and careful engineering matter.</p>
+                <p>I’m studying Electrical Engineering and Computer Science at UC Berkeley, graduating in May 2029. I’m interested in software where performance, reliability, and careful engineering matter.</p>
               </div>
             </div>
             <div className="domain-grid">
@@ -110,14 +126,14 @@ function App() {
           <div className="container">
             <div className="section-heading" data-reveal>
               <div><div className="section-kicker"><span>02</span> SELECTED WORK</div><h2>Projects I’ve <em>built.</em></h2></div>
-              <p>A couple of projects I worked on outside of classes and internships.</p>
+              <p>Projects exploring model inference, connected data, and learned algorithms.</p>
             </div>
             <div className="project-list">
               {projects.map(({ number, title, label, date, href, description, impact, stack }) => (
                 <article className="project-card" key={title} data-reveal>
                   <span className="project-number">{number}</span>
                   <div className="project-info">
-                    <div className="project-meta"><span className="project-label">{label}</span><span>{date}</span></div>
+                    <div className="project-meta"><span className="project-label">{label}</span>{date && <span>{date}</span>}</div>
                     <h3>{title}</h3><p>{description}</p>
                     <div className="impact"><span>↗</span>{impact}</div>
                     <div className="stack">{stack.map(item => <span key={item}>{item}</span>)}</div>
@@ -160,9 +176,26 @@ function App() {
             </div>
             <div className="tool-groups" data-reveal>
               <div><span>LANGUAGES</span><p>Python · C / C++ · Java · TypeScript · JavaScript · SQL</p></div>
-              <div><span>SYSTEMS + DATA</span><p>Linux · PostgreSQL · Docker · REST · Data pipelines · Observability</p></div>
-              <div><span>AI + PRODUCT</span><p>PyTorch · NumPy · Pandas · FastAPI · React · D3.js · Canvas</p></div>
+              <div><span>SYSTEMS + DATA</span><p>Linux · PostgreSQL · MySQL · SQLite · Docker · Git · REST · Nagios XI</p></div>
+              <div><span>AI + PRODUCT</span><p>PyTorch · NumPy · Pandas · FastAPI · Flask · Spring Boot · React · D3.js</p></div>
             </div>
+          </div>
+        </section>
+
+        <section className="section courses" id="courses" aria-labelledby="courses-title">
+          <div className="container">
+            <div className="section-heading" data-reveal>
+              <div><div className="section-kicker"><span>05</span> COURSEWORK</div><h2 id="courses-title">Courses I’ve <em>taken.</em></h2></div>
+              <p>Foundations in computer science, systems, and mathematics at UC Berkeley.</p>
+            </div>
+            <ul className="course-list">
+              {courses.map(({ code, title }) => (
+                <li className="course-item" key={title} data-reveal>
+                  <BookOpen size={20} strokeWidth={1.5} aria-hidden="true" />
+                  <div>{code && <span className="course-code">{code}</span>}<h3>{title}</h3></div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
